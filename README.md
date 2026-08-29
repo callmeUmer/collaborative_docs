@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Collab Docs
 
-## Getting Started
+A lightweight collaborative document editor — create, edit, and share rich-text
+documents in the browser. Built as a timeboxed take-home exercise.
 
-First, run the development server:
+**Core features**
+
+- Create, rename, edit, delete, and reopen documents with autosave
+- Rich text: bold, italic, underline, strikethrough, H1–H3, bulleted/numbered lists, quotes, undo/redo
+- Import a `.txt` or `.md` file as a new editable document (markdown structure is preserved)
+- Share a document with another user by email; owned vs shared documents are clearly separated
+- Everything persists in Postgres and is enforced server-side
+
+**Supported upload types:** `.txt` and `.md` only (max 1 MB). This is stated in
+the UI; `.docx` was deliberately cut — see [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Demo accounts
+
+Sign-in is a deliberate mock (seeded accounts, no passwords — pick a user or type
+their email):
+
+| Name | Email |
+|---|---|
+| Ada Lovelace | `ada@example.com` |
+| Grace Hopper | `grace@example.com` |
+| Alan Turing | `alan@example.com` |
+
+To try sharing: sign in as Ada, open a document, click **Share**, add
+`grace@example.com`, then sign in as Grace (e.g. in a private window) and find it
+under **Shared with me**.
+
+## Local setup
+
+Prerequisites: Node 20+, Docker (for Postgres).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install                  # also runs `prisma generate`
+npm run db:up                # starts Postgres 16 in Docker (port 5432)
+npm run db:migrate           # applies migrations
+npm run db:seed              # seeds the three demo users + a welcome doc
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The default `DATABASE_URL` lives in `.env` (`.env.example` shows the shape); the
+Docker Compose credentials match it out of the box.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test        # vitest: access-control rules, input validation, file import conversion
+npm run lint    # eslint (includes React Compiler rules)
+npx tsc --noEmit
+```
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/              pages (App Router) + API route handlers under app/api
+components/       React components; editor lives in components/editor/
+lib/              db client, auth, access rules, validation, import conversion
+prisma/           schema, migrations, seed
+tests/            vitest unit tests
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## More docs
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ARCHITECTURE.md](ARCHITECTURE.md) — what was prioritized, tradeoffs, next steps
+- [AI_WORKFLOW.md](AI_WORKFLOW.md) — how AI tools were used and verified
+- [SUBMISSION.md](SUBMISSION.md) — index of all deliverables
