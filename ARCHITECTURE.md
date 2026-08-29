@@ -29,6 +29,12 @@ built to work end to end rather than broadly and shallowly.
 3. **Sharing.** Owner shares by email; recipients can open and edit but not
    rename, share, or delete. Owned vs shared documents are visually distinct
    on the home page and in the editor header.
+4. **Markdown export** (the one stretch feature). Deliberately chosen as the
+   exact inverse of import, which makes it verifiable rather than merely
+   present: tests assert that `markdown → document → markdown` returns the
+   original text, and that a second cycle is stable. Markdown has no underline,
+   so underlines round-trip as inline `<u>` HTML. Exporting flushes any pending
+   autosave first, so the file always matches what is on screen.
 
 ## Key design decisions
 
@@ -66,8 +72,8 @@ built to work end to end rather than broadly and shallowly.
 
 1. **Share roles** — a `role` column on `DocumentShare` (viewer/editor); the
    access-rule layer was shaped so this is a small, contained change.
-2. **Export to Markdown** — the inverse of import; Tiptap JSON → markdown.
-3. **Presence indicator** — lightweight polling ("Grace opened this 2m ago"),
+2. **Presence indicator** — lightweight polling ("Grace opened this 2m ago"),
    the honest budget version of real-time.
-4. **Conflict safety** — send `updatedAt` with each PATCH and reject stale
+3. **Conflict safety** — send `updatedAt` with each PATCH and reject stale
    writes with a "document changed elsewhere" banner.
+4. **PDF export** — reuse the export route with a print stylesheet.

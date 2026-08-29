@@ -10,6 +10,7 @@ documents in the browser. Built as a timeboxed take-home exercise.
 - Create, rename, edit, delete, and reopen documents with autosave
 - Rich text: bold, italic, underline, strikethrough, H1–H3, bulleted/numbered lists, quotes, undo/redo
 - Import a `.txt` or `.md` file as a new editable document (markdown structure is preserved)
+- Export any document back to Markdown from the editor toolbar (round-trips with import)
 - Share a document with another user by email; owned vs shared documents are clearly separated
 - Everything persists in Postgres and is enforced server-side
 

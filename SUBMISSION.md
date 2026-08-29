@@ -20,6 +20,6 @@
 
 ## Status
 
-- **Working end to end:** document CRUD, rich-text editing with autosave, `.txt`/`.md` import, sharing with owner/collaborator distinction, persistence, validation and error handling, 26 unit tests
+- **Working end to end:** document CRUD, rich-text editing with autosave, `.txt`/`.md` import, Markdown export, sharing with owner/collaborator distinction, persistence, validation and error handling, 51 unit tests
 - **Incomplete:** real-time co-editing, share roles (viewer/editor), `.docx` import — all deliberate cuts, discussed in ARCHITECTURE.md
 - **Next 2–4 hours:** share roles, markdown export, presence indicator, stale-write protection (details in ARCHITECTURE.md)

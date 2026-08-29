@@ -141,6 +141,26 @@ export function DocumentEditor({
           </div>
 
           <SaveIndicator state={saveState} onRetry={() => void flush()} />
+          <button
+            type="button"
+            title="Export as Markdown"
+            aria-label="Export as Markdown"
+            className="rounded p-1.5 text-gray-500 hover:bg-gray-100"
+            onClick={async () => {
+              // Flush pending edits first, or the export would be stale.
+              if (saveState !== "saved") await flush();
+              const link = document.createElement("a");
+              link.href = `/api/documents/${documentId}/export`;
+              link.download = "";
+              document.body.appendChild(link);
+              link.click();
+              link.remove();
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+          </button>
           {isOwner && <ShareDialog documentId={documentId} initialShares={initialShares} />}
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700" title={`${user.name} (${user.email})`}>
             {user.name[0]}
