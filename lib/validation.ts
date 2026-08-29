@@ -27,10 +27,28 @@ export const updateDocumentSchema = z
     message: "Nothing to update",
   });
 
+const emailField = z.string().trim().toLowerCase().pipe(z.email("Enter a valid email"));
+
+export const passwordSchema = z
+  .string()
+  .min(6, "Password must be at least 6 characters")
+  .max(200, "Password is too long");
+
 export const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email")),
+  email: emailField,
+  password: z.string().min(1, "Enter your password"),
+});
+
+export const signupSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Enter your name")
+    .max(100, "Name must be 100 characters or fewer"),
+  email: emailField,
+  password: passwordSchema,
 });
 
 export const shareSchema = z.object({
-  email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email")),
+  email: emailField,
 });

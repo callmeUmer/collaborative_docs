@@ -1,6 +1,10 @@
 import "dotenv/config";
 import { PrismaClient } from "../lib/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { hashPassword } from "../lib/passwords";
+
+// All demo accounts share this password so reviewers can sign in easily.
+const DEMO_PASSWORD = "password";
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
@@ -43,8 +47,13 @@ const welcomeContent = {
 async function main() {
   const users = [];
   for (const u of USERS) {
+    const passwordHash = hashPassword(DEMO_PASSWORD);
     users.push(
-      await prisma.user.upsert({ where: { email: u.email }, update: { name: u.name }, create: u }),
+      await prisma.user.upsert({
+        where: { email: u.email },
+        update: { name: u.name, passwordHash },
+        create: { ...u, passwordHash },
+      }),
     );
   }
 

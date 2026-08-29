@@ -12,7 +12,7 @@
 ## Quick review path
 
 1. Open the live URL (or `npm install && npm run db:up && npm run db:migrate && npm run db:seed && npm run dev`)
-2. Sign in as **Ada Lovelace** (one click — mocked auth with seeded users)
+2. Sign in as **Ada Lovelace** (one click; all demo accounts use the password `password`, or create your own account via `/signup`)
 3. Create a document; format text (bold/italic/underline, headings, lists); watch the autosave indicator; reload to confirm persistence
 4. Import a `.md` file from the home page — it becomes an editable document with structure preserved
 5. Open a document → **Share** → add `grace@example.com`

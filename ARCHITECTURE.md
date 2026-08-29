@@ -40,11 +40,13 @@ built to work end to end rather than broadly and shallowly.
 - **Content is stored as Tiptap JSON, not HTML.** No sanitization headaches on
   the write path (the schema validates the envelope and caps size at 1 MB) and
   formatting round-trips exactly.
-- **Mock auth is a feature of the scope, not an accident.** A session is an
-  httpOnly cookie holding a seeded user's id. Reviewers can switch users in two
-  clicks to test sharing. Real auth (passwords/OAuth/sessions table) is
-  well-understood work that would have eaten the timebox without demonstrating
-  anything about the product.
+- **Auth is deliberately demo-grade.** Email + password with signup; passwords
+  are salted and hashed with Node's built-in scrypt (no auth dependency), and a
+  session is an httpOnly cookie holding the user id. Seeded accounts share the
+  password `password` and get one-click sign-in buttons so reviewers can switch
+  users instantly to test sharing. Production auth (sessions table, rate
+  limiting, OAuth, password reset) is well-understood work that would have eaten
+  the timebox without demonstrating anything about the product.
 - **Every input path is validated** (zod), and every route returns typed JSON
   errors with correct status codes; a shared `handleRoute` wrapper maps
   auth/validation/unexpected errors to 401/400/500.

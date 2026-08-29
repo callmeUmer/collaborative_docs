@@ -16,14 +16,15 @@ the UI; `.docx` was deliberately cut — see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Demo accounts
 
-Sign-in is a deliberate mock (seeded accounts, no passwords — pick a user or type
-their email):
+Lightweight email + password auth (scrypt-hashed, demo-grade by design). All
+seeded accounts use the password **`password`**, and the login page has
+one-click buttons for them. You can also create your own account at `/signup`.
 
-| Name | Email |
-|---|---|
-| Ada Lovelace | `ada@example.com` |
-| Grace Hopper | `grace@example.com` |
-| Alan Turing | `alan@example.com` |
+| Name | Email | Password |
+|---|---|---|
+| Ada Lovelace | `ada@example.com` | `password` |
+| Grace Hopper | `grace@example.com` | `password` |
+| Alan Turing | `alan@example.com` | `password` |
 
 To try sharing: sign in as Ada, open a document, click **Share**, add
 `grace@example.com`, then sign in as Grace (e.g. in a private window) and find it

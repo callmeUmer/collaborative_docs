@@ -6,6 +6,14 @@ import { prisma } from "@/lib/db";
 // user id of a seeded account. No passwords or tokens — see ARCHITECTURE.md.
 export const SESSION_COOKIE = "collab_uid";
 
+export const sessionCookieOptions = {
+  httpOnly: true,
+  sameSite: "lax",
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+  maxAge: 60 * 60 * 24 * 30,
+} as const;
+
 export const getCurrentUser = cache(async () => {
   const store = await cookies();
   const uid = store.get(SESSION_COOKIE)?.value;

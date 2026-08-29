@@ -49,12 +49,14 @@ describe("updateDocumentSchema", () => {
 
 describe("loginSchema", () => {
   it("normalizes email case and whitespace", () => {
-    expect(loginSchema.parse({ email: " Ada@Example.COM " }).email).toBe(
-      "ada@example.com",
-    );
+    expect(
+      loginSchema.parse({ email: " Ada@Example.COM ", password: "password" }).email,
+    ).toBe("ada@example.com");
   });
 
   it("rejects invalid emails", () => {
-    expect(() => loginSchema.parse({ email: "not-an-email" })).toThrow();
+    expect(() =>
+      loginSchema.parse({ email: "not-an-email", password: "password" }),
+    ).toThrow();
   });
 });
