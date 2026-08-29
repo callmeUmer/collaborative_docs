@@ -47,3 +47,9 @@ next-env.d.ts
 
 # generated prisma client (rebuilt by `prisma generate` on install)
 /lib/generated/
+
+# vendor agent-skill files installed by `prisma init`
+.agents/
+.windsurf/
+.claude/
+skills-lock.json
