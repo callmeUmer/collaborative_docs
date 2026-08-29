@@ -2,7 +2,8 @@
 
 ## Included in this folder
 
-- **Source code** — the full repository (this folder)
+- **Source code** — `collab-docs-source.zip` (also browsable, with full commit history, at
+  https://github.com/callmeUmer/collaborative_docs)
 - **[README.md](README.md)** — local setup and run instructions, demo accounts, supported upload types
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — priorities, tradeoffs, deliberate scope cuts, next steps
 - **[AI_WORKFLOW.md](AI_WORKFLOW.md)** — AI tools used, what was changed/rejected, verification approach

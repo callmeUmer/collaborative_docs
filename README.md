@@ -4,6 +4,7 @@ A lightweight collaborative document editor — create, edit, and share rich-tex
 documents in the browser. Built as a timeboxed take-home exercise.
 
 **Live demo:** https://collab-docs-app.vercel.app
+**Source:** https://github.com/callmeUmer/collaborative_docs
 
 **Core features**
 
