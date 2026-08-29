@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { listDocumentsFor } from "@/lib/documents";
 import { AppHeader } from "@/components/AppHeader";
 import { NewDocumentButton } from "@/components/NewDocumentButton";
+import { ImportButton } from "@/components/ImportButton";
 import { DeleteDocumentButton } from "@/components/DeleteDocumentButton";
 
 export default async function HomePage() {
@@ -18,7 +19,10 @@ export default async function HomePage() {
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-semibold">My documents</h1>
-          <NewDocumentButton />
+          <div className="flex items-center gap-2">
+            <ImportButton />
+            <NewDocumentButton />
+          </div>
         </div>
 
         {owned.length === 0 ? (
