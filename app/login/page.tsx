@@ -14,9 +14,6 @@ export default async function LoginPage() {
           A lightweight collaborative document editor.
         </p>
         <LoginForm />
-        <p className="mt-6 text-xs text-gray-400">
-          Demo build — sign-in is a seeded-account picker, not real authentication.
-        </p>
       </div>
     </main>
   );
