@@ -53,3 +53,7 @@ next-env.d.ts
 .windsurf/
 .claude/
 skills-lock.json
+
+# internal agent playbook (not part of the deliverable)
+AGENTS.md
+CLAUDE.md
