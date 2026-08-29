@@ -22,6 +22,7 @@ export default async function DocumentPage({ params }: PageProps<"/doc/[id]">) {
       isOwner={isOwner(access, user.id)}
       ownerName={doc.owner.name}
       user={{ name: user.name, email: user.email }}
+      initialShares={doc.shares.map((s) => s.user)}
     />
   );
 }

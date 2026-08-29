@@ -6,6 +6,7 @@ import { useEditor, EditorContent, type Content } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from "@tiptap/extensions";
 import { Toolbar } from "@/components/editor/Toolbar";
+import { ShareDialog } from "@/components/editor/ShareDialog";
 
 type SaveState = "saved" | "dirty" | "saving" | "error";
 
@@ -18,6 +19,7 @@ export function DocumentEditor({
   isOwner,
   ownerName,
   user,
+  initialShares,
 }: {
   documentId: string;
   initialTitle: string;
@@ -25,6 +27,7 @@ export function DocumentEditor({
   isOwner: boolean;
   ownerName: string;
   user: { name: string; email: string };
+  initialShares: { id: string; name: string; email: string }[];
 }) {
   const [title, setTitle] = useState(initialTitle);
   const [saveState, setSaveState] = useState<SaveState>("saved");
@@ -138,6 +141,7 @@ export function DocumentEditor({
           </div>
 
           <SaveIndicator state={saveState} onRetry={() => void flush()} />
+          {isOwner && <ShareDialog documentId={documentId} initialShares={initialShares} />}
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700" title={`${user.name} (${user.email})`}>
             {user.name[0]}
           </span>
