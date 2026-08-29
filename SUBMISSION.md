@@ -9,7 +9,7 @@ share rich-text documents. Built as a timeboxed take-home.
 |---|---|
 | **Live app** | https://collab-docs-app.vercel.app |
 | **Source code** | https://github.com/callmeUmer/collaborative_docs |
-| **Walkthrough video** | _(add link)_ |
+| **Walkthrough video** | https://youtu.be/4t0VEmu97Pc |
 | **Drive folder** | https://drive.google.com/drive/folders/1QJESx90MzG0lJc4MWQCFqBMlWlXq10GU |
 
 ## Test accounts
