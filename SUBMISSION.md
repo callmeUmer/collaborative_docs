@@ -7,7 +7,7 @@
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — priorities, tradeoffs, deliberate scope cuts, next steps
 - **[AI_WORKFLOW.md](AI_WORKFLOW.md)** — AI tools used, what was changed/rejected, verification approach
 - **VIDEO_URL.txt** — walkthrough video link *(to be added)*
-- **Live deployment** — *(URL to be added)*
+- **Live deployment** — https://collab-docs-app.vercel.app (Vercel + Prisma Postgres)
 
 ## Quick review path
 

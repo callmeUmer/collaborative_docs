@@ -3,6 +3,8 @@
 A lightweight collaborative document editor — create, edit, and share rich-text
 documents in the browser. Built as a timeboxed take-home exercise.
 
+**Live demo:** https://collab-docs-app.vercel.app
+
 **Core features**
 
 - Create, rename, edit, delete, and reopen documents with autosave
